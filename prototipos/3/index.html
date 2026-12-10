@@ -1,6 +1,149 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Gerencial</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f172a; color: white; padding: 16px; }
+  h1 { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+  .subtitle { font-size: 12px; color: #94a3b8; margin-bottom: 20px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .kpi { background: #1e293b; border-radius: 14px; padding: 16px; }
+  .kpi .num { font-size: 26px; font-weight: 800; }
+  .kpi .num.verde { color: #4ade80; }
+  .kpi .num.rojo { color: #f87171; }
+  .kpi .num.amarillo { color: #fbbf24; }
+  .kpi .label { font-size: 11px; color: #64748b; margin-top: 4px; }
+  .kpi .delta { font-size: 12px; margin-top: 6px; }
+  .delta.up { color: #4ade80; }
+  .delta.down { color: #f87171; }
+  .seccion { font-size: 13px; font-weight: 700; color: #94a3b8; margin-bottom: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .regiones { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .region-row { background: #1e293b; border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .region-nombre { font-size: 14px; font-weight: 600; }
+  .region-data { text-align: right; }
+  .region-ventas { font-size: 13px; color: #94a3b8; }
+  .region-profit { font-size: 15px; font-weight: 700; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; display: inline-block; margin-top: 4px; }
+  .badge.verde { background: #14532d; color: #4ade80; }
+  .badge.rojo { background: #450a0a; color: #f87171; }
+  .badge.amarillo { background: #451a03; color: #fbbf24; }
+  .alertas { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .alerta-row { background: #1e293b; border-radius: 12px; padding: 12px 14px; border-left: 4px solid #ef4444; }
+  .alerta-row.ok { border-left-color: #22c55e; }
+  .alerta-nombre { font-size: 13px; font-weight: 600; }
+  .alerta-detalle { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+  .alerta-profit { font-size: 13px; font-weight: 700; margin-top: 4px; }
+  .alerta-profit.neg { color: #f87171; }
+  .alerta-profit.pos { color: #4ade80; }
+  .decision { background: #0ea5e9; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+  .decision-titulo { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .decision-item { font-size: 13px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .decision-item:last-child { border-bottom: none; }
+  .footer { font-size: 11px; color: #475569; text-align: center; }
+</style>
+</head>
 <body>
-<h1>Prototipo 3 - En construcción</h1>
+
+<h1>📈 Dashboard Gerencial</h1>
+<p class="subtitle">Semana del lunes · Superstore 2017</p>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="num verde">$93,439</div>
+    <div class="label">Ganancia total</div>
+    <div class="delta up">↑ +17% vs 2016</div>
+  </div>
+  <div class="kpi">
+    <div class="num amarillo">$733,215</div>
+    <div class="label">Ventas totales</div>
+    <div class="delta up">↑ +20% vs 2016</div>
+  </div>
+  <div class="kpi">
+    <div class="num rojo">3</div>
+    <div class="label">Líneas en pérdida</div>
+    <div class="delta down">Tables · Bookcases · Supplies</div>
+  </div>
+  <div class="kpi">
+    <div class="num amarillo">16%</div>
+    <div class="label">Descuento promedio</div>
+    <div class="delta down">↑ Subió vs 2016</div>
+  </div>
+</div>
+
+<p class="seccion">Regiones vs año anterior</p>
+<div class="regiones">
+  <div class="region-row">
+    <div>
+      <div class="region-nombre">🌎 West</div>
+      <span class="badge verde">↑ +82% ganancia</span>
+    </div>
+    <div class="region-data">
+      <div class="region-ventas">$250,128 ventas</div>
+      <div class="region-profit" style="color:#4ade80">$43,809</div>
+    </div>
+  </div>
+  <div class="region-row">
+    <div>
+      <div class="region-nombre">🌎 East</div>
+      <span class="badge verde">↑ +65% ganancia</span>
+    </div>
+    <div class="region-data">
+      <div class="region-ventas">$213,083 ventas</div>
+      <div class="region-profit" style="color:#4ade80">$33,231</div>
+    </div>
+  </div>
+  <div class="region-row">
+    <div>
+      <div class="region-nombre">🌎 South</div>
+      <span class="badge amarillo">↓ -50% ganancia</span>
+    </div>
+    <div class="region-data">
+      <div class="region-ventas">$122,906 ventas</div>
+      <div class="region-profit" style="color:#fbbf24">$8,849</div>
+    </div>
+  </div>
+  <div class="region-row">
+    <div>
+      <div class="region-nombre">🌎 Central</div>
+      <span class="badge rojo">↓ -62% ganancia</span>
+    </div>
+    <div class="region-data">
+      <div class="region-ventas">$147,098 ventas</div>
+      <div class="region-profit" style="color:#f87171">$7,551</div>
+    </div>
+  </div>
+</div>
+
+<p class="seccion">Descuentos críticos</p>
+<div class="alertas">
+  <div class="alerta-row">
+    <div class="alerta-nombre">Tables — Furniture</div>
+    <div class="alerta-detalle">Descuento 26% · Ventas $206,966</div>
+    <div class="alerta-profit neg">Pérdida: -$17,725</div>
+  </div>
+  <div class="alerta-row">
+    <div class="alerta-nombre">Bookcases — Furniture</div>
+    <div class="alerta-detalle">Descuento 21% · Ventas $114,880</div>
+    <div class="alerta-profit neg">Pérdida: -$3,473</div>
+  </div>
+  <div class="alerta-row ok">
+    <div class="alerta-nombre">Phones — Technology</div>
+    <div class="alerta-detalle">Descuento 12% · Ventas $330,007</div>
+    <div class="alerta-profit pos">Ganancia: +$44,516</div>
+  </div>
+</div>
+
+<div class="decision">
+  <div class="decision-titulo">🎯 Decisiones para hoy</div>
+  <div class="decision-item">❌ Cortar descuentos en Tables y Bookcases</div>
+  <div class="decision-item">📞 Llamar al jefe de South y Central</div>
+  <div class="decision-item">✅ Sostener descuentos en Phones y Copiers</div>
+</div>
+
+<p class="footer">Datos: Sample Superstore · 2017</p>
+
 </body>
 </html>
