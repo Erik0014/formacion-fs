@@ -1,6 +1,83 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semáforo de Regiones</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f5; padding: 16px; }
+  h1 { font-size: 18px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #666; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .card { background: white; border-radius: 16px; padding: 20px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .card.verde { border-top: 5px solid #22c55e; }
+  .card.rojo { border-top: 5px solid #ef4444; }
+  .card.amarillo { border-top: 5px solid #f59e0b; }
+  .region { font-size: 15px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+  .estado { font-size: 22px; margin-bottom: 8px; }
+  .ganancia { font-size: 13px; color: #444; margin-bottom: 4px; }
+  .ganancia span { font-weight: 700; }
+  .variacion { font-size: 12px; padding: 3px 8px; border-radius: 20px; display: inline-block; margin-top: 6px; }
+  .variacion.sube { background: #dcfce7; color: #16a34a; }
+  .variacion.baja { background: #fee2e2; color: #dc2626; }
+  .alerta-box { background: white; border-radius: 16px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 5px solid #ef4444; }
+  .alerta-titulo { font-size: 14px; font-weight: 700; color: #dc2626; margin-bottom: 10px; }
+  .alerta-item { font-size: 13px; color: #444; padding: 6px 0; border-bottom: 1px solid #f3f4f6; }
+  .alerta-item:last-child { border-bottom: none; }
+  .alerta-item strong { color: #1a1a2e; }
+  .footer { font-size: 11px; color: #999; text-align: center; margin-top: 16px; }
+</style>
+</head>
 <body>
-<h1>Prototipo 1 - En construcción</h1>
+
+<h1>📊 Semáforo de Regiones</h1>
+<p class="subtitle">Lunes · Comparado con el mismo período del año anterior</p>
+
+<div class="grid">
+
+  <div class="card verde">
+    <div class="region">🌎 West</div>
+    <div class="estado">🟢 Bien</div>
+    <div class="ganancia">Ganancia: <span>$43,809</span></div>
+    <div class="ganancia">Ventas: <span>$250,128</span></div>
+    <span class="variacion sube">↑ +82% vs año anterior</span>
+  </div>
+
+  <div class="card verde">
+    <div class="region">🌎 East</div>
+    <div class="estado">🟢 Bien</div>
+    <div class="ganancia">Ganancia: <span>$33,231</span></div>
+    <div class="ganancia">Ventas: <span>$213,083</span></div>
+    <span class="variacion sube">↑ +65% vs año anterior</span>
+  </div>
+
+  <div class="card amarillo">
+    <div class="region">🌎 South</div>
+    <div class="estado">🟡 Revisar</div>
+    <div class="ganancia">Ganancia: <span>$8,849</span></div>
+    <div class="ganancia">Ventas: <span>$122,906</span></div>
+    <span class="variacion baja">↓ -50% vs año anterior</span>
+  </div>
+
+  <div class="card rojo">
+    <div class="region">🌎 Central</div>
+    <div class="estado">🔴 Alerta</div>
+    <div class="ganancia">Ganancia: <span>$7,551</span></div>
+    <div class="ganancia">Ventas: <span>$147,098</span></div>
+    <span class="variacion baja">↓ -62% vs año anterior</span>
+  </div>
+
+</div>
+
+<div class="alerta-box">
+  <div class="alerta-titulo">⚠️ Productos que pierden plata con descuentos</div>
+  <div class="alerta-item"><strong>Tables</strong> — Vende $206K · Pierde $17,725 · Descuento 26%</div>
+  <div class="alerta-item"><strong>Bookcases</strong> — Vende $114K · Pierde $3,473 · Descuento 21%</div>
+  <div class="alerta-item"><strong>Machines</strong> — Vende $189K · Gana solo $3,385 · Descuento 31%</div>
+</div>
+
+<p class="footer">Datos: Sample Superstore · Último año disponible: 2017</p>
+
 </body>
 </html>
