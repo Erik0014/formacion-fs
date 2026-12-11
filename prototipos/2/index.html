@@ -4,134 +4,174 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alerta de Descuentos</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff8f0; padding: 16px; }
-  h1 { font-size: 18px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
-  .subtitle { font-size: 13px; color: #666; margin-bottom: 20px; }
-  .resumen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-  .stat { background: white; border-radius: 12px; padding: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.07); text-align: center; }
-  .stat .num { font-size: 24px; font-weight: 800; }
-  .stat .num.rojo { color: #ef4444; }
-  .stat .num.verde { color: #22c55e; }
-  .stat .label { font-size: 11px; color: #888; margin-top: 4px; }
-  .seccion { font-size: 14px; font-weight: 700; color: #1a1a2e; margin-bottom: 10px; margin-top: 4px; }
-  .tabla { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
-  .fila { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 12px 14px; border-bottom: 1px solid #f3f4f6; align-items: center; }
-  .fila:last-child { border-bottom: none; }
-  .fila.header { background: #fef3c7; font-size: 11px; font-weight: 700; color: #92400e; padding: 8px 14px; }
-  .fila.peligro { background: #fff1f2; }
-  .nombre { font-size: 13px; font-weight: 600; color: #1a1a2e; }
-  .sub { font-size: 11px; color: #888; }
-  .valor { font-size: 13px; text-align: right; }
-  .perdida { color: #ef4444; font-weight: 700; }
-  .ganancia-ok { color: #22c55e; font-weight: 700; }
-  .descuento-alto { background: #fee2e2; color: #dc2626; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 8px; text-align: center; }
-  .descuento-ok { background: #f0fdf4; color: #16a34a; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 8px; text-align: center; }
-  .recomendacion { background: #1a1a2e; color: white; border-radius: 16px; padding: 16px; }
-  .rec-titulo { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
-  .rec-item { font-size: 13px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-  .rec-item:last-child { border-bottom: none; }
-  .footer { font-size: 11px; color: #999; text-align: center; margin-top: 16px; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #0b1120; padding: 20px; }
+  .header { margin-bottom: 24px; }
+  .header h1 { font-size: 22px; font-weight: 700; color: #f1f5f9; letter-spacing: -0.3px; }
+  .header p { font-size: 14px; color: #64748b; margin-top: 4px; }
+
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .kpi { background: #131e35; border-radius: 14px; padding: 18px; border: 1px solid #1e2d4a; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  .kpi .num { font-size: 22px; font-weight: 800; }
+  .kpi .num.rojo { color: #f87171; }
+  .kpi .num.verde { color: #4ade80; }
+  .kpi .num.amarillo { color: #fbbf24; }
+  .kpi .label { font-size: 13px; color: #64748b; margin-top: 6px; }
+  .kpi .contexto { font-size: 12px; color: #f87171; margin-top: 4px; }
+
+  .acciones { background: #112240; border-radius: 16px; padding: 20px; border: 1px solid #1a3358; margin-bottom: 20px; }
+  .acc-title { font-size: 14px; font-weight: 600; color: #e2e8f0; margin-bottom: 14px; }
+  .acc-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; color: #cbd5e1; }
+  .acc-item:last-child { border-bottom: none; }
+  .acc-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .acc-dot.cortar { background: #f87171; }
+  .acc-dot.sostener { background: #4ade80; }
+
+  .section-title { font-size: 12px; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+
+  .prod-lista { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .prod-card { background: #131e35; border-radius: 14px; padding: 18px; border: 1px solid #1e2d4a; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .prod-card.danger { border-left: 4px solid #ef4444; }
+  .prod-card.ok { border-left: 4px solid #22c55e; }
+  .prod-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+  .prod-nombre { font-size: 15px; font-weight: 700; color: #e2e8f0; }
+  .prod-cat { font-size: 12px; color: #475569; margin-top: 2px; }
+  .prod-profit { font-size: 18px; font-weight: 800; }
+  .prod-profit.neg { color: #f87171; }
+  .prod-profit.pos { color: #4ade80; }
+
+  .metricas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .metrica { background: #0f1a2e; border-radius: 10px; padding: 10px; text-align: center; }
+  .metrica .val { font-size: 14px; font-weight: 700; color: #f1f5f9; }
+  .metrica .key { font-size: 11px; color: #475569; margin-top: 3px; }
+
+  .margen-barra { margin-top: 10px; }
+  .margen-label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+  .margen-label span { font-size: 12px; color: #475569; }
+  .margen-label strong { font-size: 12px; font-weight: 700; }
+  .barra-track { background: #1e2d4a; border-radius: 4px; height: 6px; }
+  .barra-fill { height: 100%; border-radius: 4px; }
+  .barra-fill.neg { background: #ef4444; }
+  .barra-fill.pos { background: #22c55e; }
+  .barra-fill.mid { background: #f59e0b; }
+
+  .tendencia { margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e2d4a; font-size: 13px; }
+  .tendencia.mala { color: #f87171; }
+  .tendencia.buena { color: #4ade80; }
+
+  .footer { font-size: 12px; color: #334155; text-align: center; margin-top: 8px; }
 </style>
 </head>
 <body>
 
-<h1>⚠️ Alerta de Descuentos</h1>
-<p class="subtitle">¿Qué descuentos nos están costando plata?</p>
+<div class="header">
+  <h1>Alerta de Descuentos</h1>
+  <p>¿Qué descuentos nos están costando plata?</p>
+</div>
 
-<div class="resumen">
-  <div class="stat">
+<div class="kpis">
+  <div class="kpi">
     <div class="num rojo">-$22,387</div>
-    <div class="label">Pérdida por descuentos excesivos</div>
+    <div class="label">Pérdida por descuentos</div>
+    <div class="contexto">↑ Empeoró vs 2016</div>
   </div>
-  <div class="stat">
+  <div class="kpi">
     <div class="num verde">$93,439</div>
-    <div class="label">Ganancia total del período</div>
+    <div class="label">Ganancia total</div>
   </div>
-  <div class="stat">
+  <div class="kpi">
     <div class="num rojo">3</div>
-    <div class="label">Líneas con pérdida activa</div>
+    <div class="label">Líneas en pérdida</div>
   </div>
-  <div class="stat">
-    <div class="num" style="color:#f59e0b">26%</div>
-    <div class="label">Descuento promedio en pérdidas</div>
-  </div>
-</div>
-
-<p class="seccion">🔴 Líneas que pierden plata</p>
-<div class="tabla">
-  <div class="fila header">
-    <div>Producto</div>
-    <div style="text-align:right">Ventas</div>
-    <div style="text-align:right">Ganancia</div>
-    <div style="text-align:center">Desc.</div>
-  </div>
-  <div class="fila peligro">
-    <div>
-      <div class="nombre">Tables</div>
-      <div class="sub">Furniture</div>
-    </div>
-    <div class="valor">$206,966</div>
-    <div class="valor perdida">-$17,725</div>
-    <div class="descuento-alto">26%</div>
-  </div>
-  <div class="fila peligro">
-    <div>
-      <div class="nombre">Bookcases</div>
-      <div class="sub">Furniture</div>
-    </div>
-    <div class="valor">$114,880</div>
-    <div class="valor perdida">-$3,473</div>
-    <div class="descuento-alto">21%</div>
-  </div>
-  <div class="fila peligro">
-    <div>
-      <div class="nombre">Supplies</div>
-      <div class="sub">Office Supplies</div>
-    </div>
-    <div class="valor">$46,674</div>
-    <div class="valor perdida">-$1,189</div>
-    <div class="descuento-alto">8%</div>
+  <div class="kpi">
+    <div class="num amarillo">26%</div>
+    <div class="label">Desc. promedio en pérdidas</div>
   </div>
 </div>
 
-<p class="seccion">🟢 Líneas más rentables</p>
-<div class="tabla">
-  <div class="fila header">
-    <div>Producto</div>
-    <div style="text-align:right">Ventas</div>
-    <div style="text-align:right">Ganancia</div>
-    <div style="text-align:center">Desc.</div>
-  </div>
-  <div class="fila">
-    <div>
-      <div class="nombre">Copiers</div>
-      <div class="sub">Technology</div>
-    </div>
-    <div class="valor">$149,528</div>
-    <div class="valor ganancia-ok">$55,618</div>
-    <div class="descuento-ok">0%</div>
-  </div>
-  <div class="fila">
-    <div>
-      <div class="nombre">Phones</div>
-      <div class="sub">Technology</div>
-    </div>
-    <div class="valor">$330,007</div>
-    <div class="valor ganancia-ok">$44,516</div>
-    <div class="descuento-ok">12%</div>
-  </div>
+<div class="acciones">
+  <div class="acc-title">Decisiones para hoy</div>
+  <div class="acc-item"><div class="acc-dot cortar"></div>Cortar descuentos en Tables — pierde $17K y empeora</div>
+  <div class="acc-item"><div class="acc-dot cortar"></div>Revisar Bookcases — era rentable en 2016, ya no</div>
+  <div class="acc-item"><div class="acc-dot sostener"></div>Sostener Phones — 13.5% margen con descuento 12%</div>
 </div>
 
-<div class="recomendacion">
-  <div class="rec-titulo">💡 Acciones sugeridas para hoy</div>
-  <div class="rec-item">❌ Cortar descuentos en Tables — pierde $17K con 26% de descuento</div>
-  <div class="rec-item">❌ Revisar Bookcases — pierde $3.5K con 21% de descuento</div>
-  <div class="rec-item">✅ Sostener descuentos en Phones — 12% y ganancia sólida</div>
+<p class="section-title">Análisis por línea de producto</p>
+<div class="prod-lista">
+
+  <div class="prod-card danger">
+    <div class="prod-top">
+      <div><div class="prod-nombre">Tables</div><div class="prod-cat">Furniture</div></div>
+      <div class="prod-profit neg">-$17,725</div>
+    </div>
+    <div class="metricas">
+      <div class="metrica"><div class="val">$206K</div><div class="key">Ventas</div></div>
+      <div class="metrica"><div class="val" style="color:#f87171">-8.6%</div><div class="key">Margen</div></div>
+      <div class="metrica"><div class="val" style="color:#fbbf24">26%</div><div class="key">Descuento</div></div>
+    </div>
+    <div class="margen-barra">
+      <div class="margen-label"><span>Margen</span><strong style="color:#f87171">-8.6% (negativo)</strong></div>
+      <div class="barra-track"><div class="barra-fill neg" style="width:86%"></div></div>
+    </div>
+    <div class="tendencia mala">↓ La pérdida se triplicó vs 2016 (-$2,951 → -$8,141 solo en último año)</div>
+  </div>
+
+  <div class="prod-card danger">
+    <div class="prod-top">
+      <div><div class="prod-nombre">Bookcases</div><div class="prod-cat">Furniture</div></div>
+      <div class="prod-profit neg">-$3,473</div>
+    </div>
+    <div class="metricas">
+      <div class="metrica"><div class="val">$114K</div><div class="key">Ventas</div></div>
+      <div class="metrica"><div class="val" style="color:#f87171">-3.0%</div><div class="key">Margen</div></div>
+      <div class="metrica"><div class="val" style="color:#fbbf24">21%</div><div class="key">Descuento</div></div>
+    </div>
+    <div class="margen-barra">
+      <div class="margen-label"><span>Margen</span><strong style="color:#f87171">-3.0% (negativo)</strong></div>
+      <div class="barra-track"><div class="barra-fill neg" style="width:30%"></div></div>
+    </div>
+    <div class="tendencia mala">↓ Era rentable en 2016 (+$212). El descuento del 21% lo volvió negativo</div>
+  </div>
+
+  <div class="prod-card ok">
+    <div class="prod-top">
+      <div><div class="prod-nombre">Phones</div><div class="prod-cat">Technology</div></div>
+      <div class="prod-profit pos">+$44,516</div>
+    </div>
+    <div class="metricas">
+      <div class="metrica"><div class="val">$330K</div><div class="key">Ventas</div></div>
+      <div class="metrica"><div class="val" style="color:#4ade80">13.5%</div><div class="key">Margen</div></div>
+      <div class="metrica"><div class="val" style="color:#4ade80">12%</div><div class="key">Descuento</div></div>
+    </div>
+    <div class="margen-barra">
+      <div class="margen-label"><span>Margen</span><strong style="color:#4ade80">13.5% (saludable)</strong></div>
+      <div class="barra-track"><div class="barra-fill pos" style="width:60%"></div></div>
+    </div>
+    <div class="tendencia buena">↑ Mayor línea de ventas y rentable. Sostener descuento actual</div>
+  </div>
+
+  <div class="prod-card ok">
+    <div class="prod-top">
+      <div><div class="prod-nombre">Copiers</div><div class="prod-cat">Technology</div></div>
+      <div class="prod-profit pos">+$55,618</div>
+    </div>
+    <div class="metricas">
+      <div class="metrica"><div class="val">$149K</div><div class="key">Ventas</div></div>
+      <div class="metrica"><div class="val" style="color:#4ade80">37.2%</div><div class="key">Margen</div></div>
+      <div class="metrica"><div class="val" style="color:#4ade80">0%</div><div class="key">Descuento</div></div>
+    </div>
+    <div class="margen-barra">
+      <div class="margen-label"><span>Margen</span><strong style="color:#4ade80">37.2% (excelente)</strong></div>
+      <div class="barra-track"><div class="barra-fill pos" style="width:100%"></div></div>
+    </div>
+    <div class="tendencia buena">↑ La línea más rentable. Sin descuento y con margen del 37%</div>
+  </div>
+
 </div>
 
-<p class="footer">Datos: Sample Superstore · Último año disponible: 2017</p>
+<p class="footer">Sample Superstore · 2017</p>
 
 </body>
 </html>
