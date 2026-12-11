@@ -4,146 +4,311 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Gerencial</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f172a; color: white; padding: 16px; }
-  h1 { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
-  .subtitle { font-size: 12px; color: #94a3b8; margin-bottom: 20px; }
-  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-  .kpi { background: #1e293b; border-radius: 14px; padding: 16px; }
-  .kpi .num { font-size: 26px; font-weight: 800; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #0b1120; padding: 20px; }
+  .header { margin-bottom: 24px; }
+  .header h1 { font-size: 22px; font-weight: 700; color: #f1f5f9; letter-spacing: -0.3px; }
+  .header p { font-size: 14px; color: #64748b; margin-top: 4px; }
+
+  .decisiones { background: #112240; border-radius: 16px; padding: 20px; border: 1px solid #1a3358; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+  .dec-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .dec-icon { width: 32px; height: 32px; background: rgba(96,165,250,0.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .dec-icon svg { width: 16px; height: 16px; stroke: #60a5fa; fill: none; stroke-width: 2; }
+  .dec-title { font-size: 14px; font-weight: 600; color: #e2e8f0; }
+  .dec-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; color: #cbd5e1; }
+  .dec-item:last-child { border-bottom: none; }
+  .dec-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .dec-dot.cortar { background: #f87171; }
+  .dec-dot.llamar { background: #fbbf24; }
+  .dec-dot.sostener { background: #4ade80; }
+
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .kpi { background: #131e35; border-radius: 14px; padding: 18px; border: 1px solid #1e2d4a; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  .kpi .num { font-size: 22px; font-weight: 800; }
   .kpi .num.verde { color: #4ade80; }
   .kpi .num.rojo { color: #f87171; }
   .kpi .num.amarillo { color: #fbbf24; }
-  .kpi .label { font-size: 11px; color: #64748b; margin-top: 4px; }
-  .kpi .delta { font-size: 12px; margin-top: 6px; }
+  .kpi .num.azul { color: #60a5fa; }
+  .kpi .label { font-size: 13px; color: #64748b; margin-top: 6px; }
+  .kpi .delta { font-size: 13px; margin-top: 6px; font-weight: 500; }
   .delta.up { color: #4ade80; }
   .delta.down { color: #f87171; }
-  .seccion { font-size: 13px; font-weight: 700; color: #94a3b8; margin-bottom: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
-  .regiones { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
-  .region-row { background: #1e293b; border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
-  .region-nombre { font-size: 14px; font-weight: 600; }
+  .delta.warn { color: #fbbf24; }
+
+  .section-title { font-size: 12px; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+
+  .regiones { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .region-row { background: #131e35; border-radius: 14px; padding: 16px; border: 1px solid #1e2d4a; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .region-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .region-left { display: flex; align-items: center; gap: 12px; }
+  .region-indicator { width: 4px; height: 40px; border-radius: 4px; flex-shrink: 0; }
+  .region-indicator.verde { background: #22c55e; }
+  .region-indicator.amarillo { background: #f59e0b; }
+  .region-indicator.rojo { background: #ef4444; }
+  .region-nombre { font-size: 15px; font-weight: 700; color: #e2e8f0; }
+  .region-badge { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 20px; margin-top: 4px; display: inline-block; }
+  .region-badge.up { background: rgba(34,197,94,0.12); color: #4ade80; }
+  .region-badge.down { background: rgba(239,68,68,0.12); color: #f87171; }
+  .region-badge.warn { background: rgba(245,158,11,0.12); color: #fbbf24; }
   .region-data { text-align: right; }
-  .region-ventas { font-size: 13px; color: #94a3b8; }
-  .region-profit { font-size: 15px; font-weight: 700; }
-  .badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; display: inline-block; margin-top: 4px; }
-  .badge.verde { background: #14532d; color: #4ade80; }
-  .badge.rojo { background: #450a0a; color: #f87171; }
-  .badge.amarillo { background: #451a03; color: #fbbf24; }
-  .alertas { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
-  .alerta-row { background: #1e293b; border-radius: 12px; padding: 12px 14px; border-left: 4px solid #ef4444; }
-  .alerta-row.ok { border-left-color: #22c55e; }
-  .alerta-nombre { font-size: 13px; font-weight: 600; }
-  .alerta-detalle { font-size: 12px; color: #94a3b8; margin-top: 4px; }
-  .alerta-profit { font-size: 13px; font-weight: 700; margin-top: 4px; }
+  .region-ventas { font-size: 13px; color: #475569; }
+  .region-profit { font-size: 18px; font-weight: 700; margin-top: 3px; }
+
+  /* Mini gráfico de tendencia */
+  .tendencia-chart { margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e2d4a; }
+  .tendencia-label { font-size: 11px; color: #475569; margin-bottom: 8px; }
+  .barras { display: flex; gap: 3px; align-items: flex-end; height: 32px; }
+  .barra-mini { flex: 1; border-radius: 3px 3px 0 0; min-height: 2px; }
+  .meses { display: flex; gap: 3px; margin-top: 4px; }
+  .mes-label { flex: 1; font-size: 9px; color: #334155; text-align: center; }
+
+  .alertas { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .alerta-row { background: #131e35; border-radius: 14px; padding: 16px; border: 1px solid #1e2d4a; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .alerta-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .alerta-left { display: flex; align-items: center; gap: 12px; }
+  .alerta-indicator { width: 4px; height: 40px; border-radius: 4px; flex-shrink: 0; }
+  .alerta-indicator.neg { background: #ef4444; }
+  .alerta-indicator.pos { background: #22c55e; }
+  .alerta-nombre { font-size: 14px; font-weight: 700; color: #e2e8f0; }
+  .alerta-detalle { font-size: 13px; color: #64748b; margin-top: 3px; }
+  .alerta-profit { font-size: 18px; font-weight: 800; }
   .alerta-profit.neg { color: #f87171; }
   .alerta-profit.pos { color: #4ade80; }
-  .decision { background: #0ea5e9; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
-  .decision-titulo { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
-  .decision-item { font-size: 13px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.15); }
-  .decision-item:last-child { border-bottom: none; }
-  .footer { font-size: 11px; color: #475569; text-align: center; }
+  .alerta-metricas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .am { background: #0f1a2e; border-radius: 10px; padding: 10px; text-align: center; }
+  .am .val { font-size: 14px; font-weight: 700; color: #f1f5f9; }
+  .am .key { font-size: 11px; color: #475569; margin-top: 3px; }
+  .alerta-trend { margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e2d4a; font-size: 13px; }
+  .alerta-trend.mala { color: #f87171; }
+  .alerta-trend.buena { color: #4ade80; }
+
+  .footer { font-size: 12px; color: #334155; text-align: center; margin-top: 8px; }
 </style>
 </head>
 <body>
 
-<h1>📈 Dashboard Gerencial</h1>
-<p class="subtitle">Semana del lunes · Superstore 2017</p>
+<div class="header">
+  <h1>Dashboard Gerencial</h1>
+  <p>Lunes · Superstore 2017 vs 2016</p>
+</div>
+
+<div class="decisiones">
+  <div class="dec-header">
+    <div class="dec-icon">
+      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    </div>
+    <span class="dec-title">Decisiones para hoy</span>
+  </div>
+  <div class="dec-item"><div class="dec-dot cortar"></div>Cortar descuentos en Tables — pierde $17K y empeora</div>
+  <div class="dec-item"><div class="dec-dot llamar"></div>Llamar al jefe de South y Central hoy</div>
+  <div class="dec-item"><div class="dec-dot sostener"></div>Sostener Phones y Copiers — márgenes sanos</div>
+</div>
 
 <div class="kpis">
   <div class="kpi">
-    <div class="num verde">$93,439</div>
+    <div class="num verde">$93K</div>
     <div class="label">Ganancia total</div>
     <div class="delta up">↑ +17% vs 2016</div>
   </div>
   <div class="kpi">
-    <div class="num amarillo">$733,215</div>
+    <div class="num azul">$733K</div>
     <div class="label">Ventas totales</div>
     <div class="delta up">↑ +20% vs 2016</div>
   </div>
   <div class="kpi">
     <div class="num rojo">3</div>
     <div class="label">Líneas en pérdida</div>
-    <div class="delta down">Tables · Bookcases · Supplies</div>
+    <div class="delta down">↑ Más que en 2016</div>
   </div>
   <div class="kpi">
     <div class="num amarillo">16%</div>
     <div class="label">Descuento promedio</div>
-    <div class="delta down">↑ Subió vs 2016</div>
+    <div class="delta warn">↑ Subió vs 2016</div>
   </div>
 </div>
 
-<p class="seccion">Regiones vs año anterior</p>
+<p class="section-title">Regiones vs año anterior</p>
 <div class="regiones">
+
   <div class="region-row">
-    <div>
-      <div class="region-nombre">🌎 West</div>
-      <span class="badge verde">↑ +82% ganancia</span>
+    <div class="region-top">
+      <div class="region-left">
+        <div class="region-indicator verde"></div>
+        <div>
+          <div class="region-nombre">West</div>
+          <span class="region-badge up">↑ +82% ganancia</span>
+        </div>
+      </div>
+      <div class="region-data">
+        <div class="region-ventas">$250,128 ventas</div>
+        <div class="region-profit" style="color:#4ade80">$43,809</div>
+      </div>
     </div>
-    <div class="region-data">
-      <div class="region-ventas">$250,128 ventas</div>
-      <div class="region-profit" style="color:#4ade80">$43,809</div>
+    <div class="tendencia-chart">
+      <div class="tendencia-label">Ganancia mensual 2017 (últimos 6 meses)</div>
+      <div class="barras">
+        <div class="barra-mini" style="height:49%;background:#22c55e"></div>
+        <div class="barra-mini" style="height:100%;background:#22c55e"></div>
+        <div class="barra-mini" style="height:69%;background:#22c55e"></div>
+        <div class="barra-mini" style="height:85%;background:#22c55e"></div>
+        <div class="barra-mini" style="height:70%;background:#22c55e"></div>
+        <div class="barra-mini" style="height:84%;background:#22c55e"></div>
+      </div>
+      <div class="meses"><span class="mes-label">Jul</span><span class="mes-label">Ago</span><span class="mes-label">Sep</span><span class="mes-label">Oct</span><span class="mes-label">Nov</span><span class="mes-label">Dic</span></div>
     </div>
   </div>
+
   <div class="region-row">
-    <div>
-      <div class="region-nombre">🌎 East</div>
-      <span class="badge verde">↑ +65% ganancia</span>
+    <div class="region-top">
+      <div class="region-left">
+        <div class="region-indicator verde"></div>
+        <div>
+          <div class="region-nombre">East</div>
+          <span class="region-badge up">↑ +65% ganancia</span>
+        </div>
+      </div>
+      <div class="region-data">
+        <div class="region-ventas">$213,083 ventas</div>
+        <div class="region-profit" style="color:#4ade80">$33,231</div>
+      </div>
     </div>
-    <div class="region-data">
-      <div class="region-ventas">$213,083 ventas</div>
-      <div class="region-profit" style="color:#4ade80">$33,231</div>
+    <div class="tendencia-chart">
+      <div class="tendencia-label">Ganancia mensual 2017 (últimos 6 meses)</div>
+      <div class="barras">
+        <div class="barra-mini" style="height:12%;background:#22c55e"></div>
+        <div class="barra-mini" style="height:23%;background:#22c55e"></div>
+        <div class="barra-mini" style="height:27%;background:#22c55e"></div>
+        <div class="barra-mini" style="height:81%;background:#22c55e"></div>
+        <div class="barra-mini" style="height:100%;background:#22c55e"></div>
+        <div class="barra-mini" style="height:34%;background:#22c55e"></div>
+      </div>
+      <div class="meses"><span class="mes-label">Jul</span><span class="mes-label">Ago</span><span class="mes-label">Sep</span><span class="mes-label">Oct</span><span class="mes-label">Nov</span><span class="mes-label">Dic</span></div>
     </div>
   </div>
+
   <div class="region-row">
-    <div>
-      <div class="region-nombre">🌎 South</div>
-      <span class="badge amarillo">↓ -50% ganancia</span>
+    <div class="region-top">
+      <div class="region-left">
+        <div class="region-indicator amarillo"></div>
+        <div>
+          <div class="region-nombre">South</div>
+          <span class="region-badge warn">↓ -50% ganancia</span>
+        </div>
+      </div>
+      <div class="region-data">
+        <div class="region-ventas">$122,906 ventas</div>
+        <div class="region-profit" style="color:#fbbf24">$8,849</div>
+      </div>
     </div>
-    <div class="region-data">
-      <div class="region-ventas">$122,906 ventas</div>
-      <div class="region-profit" style="color:#fbbf24">$8,849</div>
+    <div class="tendencia-chart">
+      <div class="tendencia-label">Ganancia mensual 2017 (últimos 6 meses)</div>
+      <div class="barras">
+        <div class="barra-mini" style="height:28%;background:#f59e0b"></div>
+        <div class="barra-mini" style="height:9%;background:#f59e0b"></div>
+        <div class="barra-mini" style="height:100%;background:#f59e0b"></div>
+        <div class="barra-mini" style="height:2%;background:#ef4444"></div>
+        <div class="barra-mini" style="height:2%;background:#ef4444"></div>
+        <div class="barra-mini" style="height:91%;background:#f59e0b"></div>
+      </div>
+      <div class="meses"><span class="mes-label">Jul</span><span class="mes-label">Ago</span><span class="mes-label">Sep</span><span class="mes-label">Oct</span><span class="mes-label">Nov</span><span class="mes-label">Dic</span></div>
     </div>
   </div>
+
   <div class="region-row">
-    <div>
-      <div class="region-nombre">🌎 Central</div>
-      <span class="badge rojo">↓ -62% ganancia</span>
+    <div class="region-top">
+      <div class="region-left">
+        <div class="region-indicator rojo"></div>
+        <div>
+          <div class="region-nombre">Central</div>
+          <span class="region-badge down">↓ -62% ganancia</span>
+        </div>
+      </div>
+      <div class="region-data">
+        <div class="region-ventas">$147,098 ventas</div>
+        <div class="region-profit" style="color:#f87171">$7,551</div>
+      </div>
     </div>
-    <div class="region-data">
-      <div class="region-ventas">$147,098 ventas</div>
-      <div class="region-profit" style="color:#f87171">$7,551</div>
+    <div class="tendencia-chart">
+      <div class="tendencia-label">Ganancia mensual 2017 (últimos 6 meses)</div>
+      <div class="barras">
+        <div class="barra-mini" style="height:46%;background:#f59e0b"></div>
+        <div class="barra-mini" style="height:24%;background:#f59e0b"></div>
+        <div class="barra-mini" style="height:50%;background:#f59e0b"></div>
+        <div class="barra-mini" style="height:27%;background:#f59e0b"></div>
+        <div class="barra-mini" style="height:2%;background:#ef4444"></div>
+        <div class="barra-mini" style="height:2%;background:#ef4444"></div>
+      </div>
+      <div class="meses"><span class="mes-label">Jul</span><span class="mes-label">Ago</span><span class="mes-label">Sep</span><span class="mes-label">Oct</span><span class="mes-label">Nov</span><span class="mes-label">Dic</span></div>
     </div>
   </div>
+
 </div>
 
-<p class="seccion">Descuentos críticos</p>
+<p class="section-title">Descuentos críticos</p>
 <div class="alertas">
+
   <div class="alerta-row">
-    <div class="alerta-nombre">Tables — Furniture</div>
-    <div class="alerta-detalle">Descuento 26% · Ventas $206,966</div>
-    <div class="alerta-profit neg">Pérdida: -$17,725</div>
+    <div class="alerta-top">
+      <div class="alerta-left">
+        <div class="alerta-indicator neg"></div>
+        <div>
+          <div class="alerta-nombre">Tables — Furniture</div>
+          <div class="alerta-detalle">La pérdida se triplicó vs 2016</div>
+        </div>
+      </div>
+      <div class="alerta-profit neg">-$17,725</div>
+    </div>
+    <div class="alerta-metricas">
+      <div class="am"><div class="val">$206K</div><div class="key">Ventas</div></div>
+      <div class="am"><div class="val" style="color:#f87171">-8.6%</div><div class="key">Margen</div></div>
+      <div class="am"><div class="val" style="color:#fbbf24">26%</div><div class="key">Descuento</div></div>
+    </div>
+    <div class="alerta-trend mala">↓ 2016: -$2,951 → 2017: -$8,141 · La pérdida creció un 176%</div>
   </div>
+
   <div class="alerta-row">
-    <div class="alerta-nombre">Bookcases — Furniture</div>
-    <div class="alerta-detalle">Descuento 21% · Ventas $114,880</div>
-    <div class="alerta-profit neg">Pérdida: -$3,473</div>
+    <div class="alerta-top">
+      <div class="alerta-left">
+        <div class="alerta-indicator neg"></div>
+        <div>
+          <div class="alerta-nombre">Bookcases — Furniture</div>
+          <div class="alerta-detalle">Era rentable, ahora pierde</div>
+        </div>
+      </div>
+      <div class="alerta-profit neg">-$3,473</div>
+    </div>
+    <div class="alerta-metricas">
+      <div class="am"><div class="val">$114K</div><div class="key">Ventas</div></div>
+      <div class="am"><div class="val" style="color:#f87171">-3.0%</div><div class="key">Margen</div></div>
+      <div class="am"><div class="val" style="color:#fbbf24">21%</div><div class="key">Descuento</div></div>
+    </div>
+    <div class="alerta-trend mala">↓ 2016: +$212 → 2017: -$584 · El descuento del 21% lo volvió negativo</div>
   </div>
-  <div class="alerta-row ok">
-    <div class="alerta-nombre">Phones — Technology</div>
-    <div class="alerta-detalle">Descuento 12% · Ventas $330,007</div>
-    <div class="alerta-profit pos">Ganancia: +$44,516</div>
+
+  <div class="alerta-row">
+    <div class="alerta-top">
+      <div class="alerta-left">
+        <div class="alerta-indicator pos"></div>
+        <div>
+          <div class="alerta-nombre">Phones — Technology</div>
+          <div class="alerta-detalle">Mayor línea, margen sano</div>
+        </div>
+      </div>
+      <div class="alerta-profit pos">+$44,516</div>
+    </div>
+    <div class="alerta-metricas">
+      <div class="am"><div class="val">$330K</div><div class="key">Ventas</div></div>
+      <div class="am"><div class="val" style="color:#4ade80">13.5%</div><div class="key">Margen</div></div>
+      <div class="am"><div class="val" style="color:#4ade80">12%</div><div class="key">Descuento</div></div>
+    </div>
+    <div class="alerta-trend buena">↑ Descuento controlado y margen positivo. Sostener</div>
   </div>
+
 </div>
 
-<div class="decision">
-  <div class="decision-titulo">🎯 Decisiones para hoy</div>
-  <div class="decision-item">❌ Cortar descuentos en Tables y Bookcases</div>
-  <div class="decision-item">📞 Llamar al jefe de South y Central</div>
-  <div class="decision-item">✅ Sostener descuentos en Phones y Copiers</div>
-</div>
-
-<p class="footer">Datos: Sample Superstore · 2017</p>
+<p class="footer">Sample Superstore · 2017</p>
 
 </body>
 </html>
